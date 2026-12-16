@@ -1,0 +1,37 @@
+# Task 4: Setup and Use a Firewall (UFW on Kali Linux)
+
+## Objective
+Configure and test basic firewall rules to allow or block traffic.
+
+## Environment
+- Kali Linux on VMware Workstation
+- Windows host as the test client
+
+## Commands Used
+| Step | Command |
+|---|---|
+| Install UFW | `sudo apt install ufw -y` |
+| List current rules | `sudo ufw status verbose` |
+| Allow SSH | `sudo ufw allow 22/tcp` |
+| Enable firewall | `sudo ufw enable` |
+| Allow port 23 for testing | `sudo ufw allow 23/tcp` |
+| Start test server | `sudo python3 -m http.server 23` |
+| Block port 23 | `sudo ufw deny 23/tcp` |
+| Remove block rule | `sudo ufw delete deny 23/tcp` |
+| Restore original rule | `sudo ufw deny 23/tcp` |
+
+## Test Results
+Command run from Windows: `curl -m 5 http://192.168.140.186:23`
+
+- Port 23 allowed: connection successful
+- Port 23 denied: connection timed out
+
+## Screenshots
+![Initial rules](1-initial-status.jpg)
+![Connection success](2-connection-success.jpg)
+![Block rule](3-block-rule.jpg)
+![Connection blocked](4-connection-blocked.jpg)
+![Rule removed](5-rule-removed.jpg)
+
+## How a Firewall Filters Traffic
+A firewall checks traffic against rules based on direction, IP address, port and protocol, then allows or blocks it. If no rule matches, the default policy applies. Here incoming traffic is denied and outgoing traffic is allowed by default.
